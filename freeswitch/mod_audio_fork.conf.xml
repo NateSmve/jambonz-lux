@@ -1,0 +1,7 @@
+<configuration name="mod_audio_fork.conf" description="Audio Forking for Deepgram">
+  <settings>
+    <param name="samplerate" value="8000"/>
+    <param name="buffersecs" value="1"/>
+    <param name="ws_proto" value="wss"/>
+  </settings>
+</configuration>

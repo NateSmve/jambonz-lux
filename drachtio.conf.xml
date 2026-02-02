@@ -1,0 +1,28 @@
+<drachtio>
+  <!-- SIP Stack Configuration -->
+  <sip>
+    <contacts>
+      <contact>sip:*:5060;transport=udp</contact>
+      <contact>sip:*:5060;transport=tcp</contact>
+    </contacts>
+    
+    <!-- Logging -->
+    <logging>
+      <console/>
+    </logging>
+    
+    <!-- SOFIA SIP settings -->
+    <sofia-loglevel>3</sofia-loglevel>
+  </sip>
+  
+  <!-- Redis (optional, for distributed state) -->
+  <redis>
+    <address>127.0.0.1</address>
+    <port>6379</port>
+  </redis>
+  
+  <!-- Monitoring -->
+  <monitoring>
+    <prometheusPort>8080</prometheusPort>
+  </monitoring>
+</drachtio>

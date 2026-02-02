@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  jambonz:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jambonz-mini
+    env_file:
+      - .env
+    ports:
+      # SIP Signaling (3CX connects here)
+      - "5060:5060/udp"
+      - "5060:5060/tcp"
+      # Freeswitch ESL (internal)
+      - "8021:8021"
+      # Webhook listener (for 3CX callbacks if needed)
+      - "3000:3000"
+    volumes:
+      - ./jambonz-config.json:/opt/jambonz-feature-server/config/local.json:ro
+      - ./freeswitch/logs:/usr/local/freeswitch/log
+    networks:
+      - jambonz-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Optional: Redis for session caching
+  redis:
+    image: redis:7-alpine
+    container_name: jambonz-redis
+    networks:
+      - jambonz-net
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+
+networks:
+  jambonz-net:
+    driver: bridge
+
+volumes:
+  redis-data:

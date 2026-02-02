@@ -1,0 +1,60 @@
+{
+  "drachtio": {
+    "host": "127.0.0.1",
+    "port": 9022,
+    "secret": "cymru"
+  },
+  "freeswitch": {
+    "host": "127.0.0.1",
+    "port": 8021,
+    "password": "ClueCon"
+  },
+  "webhook": {
+    "url": "http://100.100.51.87:8000/voice",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Source": "jambonz-railway"
+    }
+  },
+  "speech": {
+    "tts": {
+      "vendors": [
+        {
+          "name": "openai",
+          "label": "OpenAI TTS",
+          "options": {
+            "api_key": "${OPENAI_API_KEY}",
+            "voice": "${OPENAI_TTS_VOICE:-nova}",
+            "model": "${OPENAI_TTS_MODEL:-tts-1}",
+            "url": "${OPENAI_BASE_URL:-https://api.openai.com/v1/audio/speech}"
+          }
+        }
+      ],
+      "defaultVendor": "openai"
+    },
+    "stt": {
+      "vendors": [
+        {
+          "name": "openai",
+          "label": "OpenAI Whisper",
+          "options": {
+            "api_key": "${OPENAI_API_KEY}",
+            "model": "${OPENAI_STT_MODEL:-whisper-1}",
+            "language": "${OPENAI_STT_LANGUAGE:-en}",
+            "url": "${OPENAI_BASE_URL:-https://api.openai.com/v1/audio/transcriptions}"
+          }
+        }
+      ],
+      "defaultVendor": "openai"
+    }
+  },
+  "callHook": {
+    "url": "http://100.100.51.87:8000/voice",
+    "method": "POST"
+  },
+  "logging": {
+    "level": "info",
+    "json": true
+  }
+}
